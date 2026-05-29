@@ -1,12 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <title></title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="css/style.css" rel="stylesheet">
-    </head>
-    <body>
+  <head>
+    <title></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="One More Task - Seu gereciador de tarefas moderno"
+    />
+    <title>One More Task</title>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <!-- identidade do app -->
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">One More Task</h1>
+        <p class="app-subtitle">
+          Quem se importa se mais uma tarefa nao se completar? Eu me importo.
+        </p>
+      </div>
+
+      <!-- dashboard de progresso -->
+      <div class="progress-dashboard">
+        <div class="stat-card">
+          <span class="stat-number" id="total-count">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="done-count">0</span>
+          <span class="stat-label">Concluídas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="pending-count">0</span>
+          <span class="stat-label">Pendentes</span>
+        </div>
+      </div>
+      <!-- barra de progresso -->
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <span class="progress-label" id="progress-label">0%</span>
+      </div>
+    </header>
+
+    <!-- area principal do app -->
+    <main class="app-main">
+      <!-- forms para add tarefas -->
+      <section class="task-input-section" aria-label="Adicionar nova tarefa">
+        <div class="input-group">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="O que precisa ser feito?"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <button class="btn-add" id="btn-add" aria-label="Adicionar tarefa">
+            + Adicionar
+          </button>
+        </div>
+        <p class="input-feedback" id="input-feedback" role="alert"></p>
+      </section>
+
+      <!-- filtros -->
+      <section class="filters-section" arial-label="Filtrar tarefas">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="pending">Pendentes</button>
+        <button class="filter-btn" data-filter="done">Concluídas</button>
+      </section>
+
+      <!-- lista de tarefas -->
+      <section class="task-list-section" aria-label="Lista de tarefas">
+        <ul class="task-list" id="task-list" role="list">
+          <!-- tarefas pelo JavaScript - ideia -->
+        </ul>
+
+        <!-- vazio - quando não há tarefas -->
+        <div class="empty-state" id="empty-state">
+          <p class="empty-icon">+</p>
+          <p class="empty-title">Nenhuma tarefa ainda</p>
+          <p class="empty-subtitle">Adicione sua primeira tarefa acima</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+      <footer class="app-footer">
+        <p>One More Task &mdash; feito com foco e proprosito</p>
+      </footer>
+
     <script src="js/script.js"></script>
-    </body>
+  </body>
 </html>
